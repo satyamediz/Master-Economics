@@ -1,6 +1,8 @@
 MASTER ECONOMICS TEST - CA Foundation Paper 4 (Jan 2027)
 Design by $atyam
 
+VERSION 3: ICAI SAT jaisa test interface (instructions, palette, resume, auto-submit, analysis). VERSION 2: sab questions review ho chuke hain (202 unverified hata diye, 25 galat keys sahi ki), har question ke saath Reason/Concept hint.
+
 KYA HAI IS FOLDER ME
 index.html (poora app), manifest.webmanifest, sw.js (offline), icons.
 
