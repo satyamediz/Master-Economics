@@ -1,7 +1,7 @@
 MASTER ECONOMICS TEST - CA Foundation Paper 4 (Jan 2027)
 Design by $atyam
 
-VERSION 3: ICAI SAT jaisa test interface (instructions, palette, resume, auto-submit, analysis). VERSION 2: sab questions review ho chuke hain (202 unverified hata diye, 25 galat keys sahi ki), har question ke saath Reason/Concept hint.
+VERSION 4: Practice mode fix (Next/Prev/Finish, summary, retry wrong, keyboard shortcuts) + auto-update. VERSION 3: ICAI SAT jaisa test interface (instructions, palette, resume, auto-submit, analysis). VERSION 2: sab questions review ho chuke hain (202 unverified hata diye, 25 galat keys sahi ki), har question ke saath Reason/Concept hint.
 
 KYA HAI IS FOLDER ME
 index.html (poora app), manifest.webmanifest, sw.js (offline), icons.
@@ -20,7 +20,7 @@ Ek baar khulne ke baad ye app internet ke bina bhi chalega (offline).
 
 NOTES
 - Tumhara progress (kaunse questions kiye, test history) sirf usi phone ke browser me save hota hai. Browser data clear karoge to chala jayega.
-- Agar app update karna ho: GitHub me index.html replace karo aur sw.js me "met-v1" ko "met-v2" kar do.
+- Agar app update karna ho: GitHub me index.html (aur sw.js) replace karo. App ab online hote hi naya version utha leta hai (network-first); phir bhi bada update ho to sw.js me "met-v4" ko "met-v5" kar do.
 - Seedha index.html file phone me kholne par app chalega, par offline install (service worker) sirf https link se hota hai.
 - APK chahiye to hosted link ko pwabuilder.com me daalo (Android package). Ye main yaha nahi bana sakta.
 - Ye practice tool hai, ICAI ka official product nahi. Flagged aur disputed questions ke answers ICAI ke suggested answers se match kar lena.
