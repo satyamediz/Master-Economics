@@ -20,8 +20,22 @@ css.textContent=`#aiB{position:fixed;right:14px;bottom:calc(80px + env(safe-area
 #aiI{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;color:var(--tx);font:16px/1.4 var(--f);padding:10px 0;max-height:120px}
 #aiP #aiGo{width:44px;height:44px;border-radius:50%;background:var(--pr);color:#fff;font-size:20px}#aiN{text-align:center;color:var(--mu);font-size:12px;padding:6px 0 8px}`;
 document.head.appendChild(css);
-const card=(a,t,d)=>`<button data-a="${a}">${t}<small>${d}</small></button>`;
-document.body.insertAdjacentHTML('beforeend',`<button id="aiB">✦ AI Teacher</button><div id="aiP" role="dialog" aria-label="AI Teacher"><div class="aw" id="aiH"><b>✦ AI Teacher</b>${PROXY?'':'<button data-a="key">Setup</button>'}<button data-a="new">Nayi chat</button><button data-a="x" aria-label="Band karo">✕</button></div><div id="aiS"><div class="aw"><div id="aiW"><h2>Namaste, aaj kya padhna hai?</h2><p>CA Foundation Economics ka koi bhi doubt poochho.</p><div id="aiG">${card('q','Question samjhao','Jo practice me khula hai')}${card('weak','Meri weakness','Baar baar ki galtiyan')}${card('drill','Galat questions','Unki dobara practice')}${card('plan','Aaj ka plan','2 ghante ki padhai')}</div></div><div id="aiL" aria-live="polite"></div></div></div><div class="aw"><div id="aiC"><button data-a="q">Samjhao</button><button data-a="weak">Weakness</button><button data-a="drill">Galat questions</button><button data-a="plan">Plan</button></div><div id="aiF"><textarea id="aiI" rows="1" placeholder="Apna doubt likho" aria-label="Apna doubt likho"></textarea><button id="aiGo" data-a="send" aria-label="Bhejo">↑</button></div><div id="aiN">AI galti kar sakta hai. Zaroori baat ICAI material se match karo.</div></div></div>`);
+const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap';document.head.appendChild(font);
+const dark='--bg:#1f1e1b;--sf:#2a2925;--s2:#37352f;--tx:#eeebe2;--mu:#a7a296;--pr:#e0825c';
+css.textContent+=`#aiP{--bg:#f8f6f0;--sf:#fffefb;--s2:#ebe7dc;--tx:#2b2a26;--mu:#6f6b60;--pr:#b4532f;--ui:'Plus Jakarta Sans',system-ui,sans-serif;--rd:'Source Serif 4',Georgia,serif;font-family:var(--ui)}
+:root[data-theme=dark] #aiP{${dark}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #aiP{${dark}}}
+#aiH{border-bottom:1px solid var(--s2)}#aiH b{font:600 18px var(--rd)}
+#aiW h2{font:400 34px/1.2 var(--rd);color:var(--tx);text-align:center;margin-top:8vh}#aiW p{text-align:center}
+#aiP #aiG button{border:1px solid var(--s2);border-radius:16px;font-weight:600;transition:transform .18s,border-color .18s}#aiP #aiG button:hover{transform:translateY(-2px);border-color:var(--pr)}#aiG .i{display:block;width:20px;height:20px;color:var(--pr);margin-bottom:8px}#aiG small{font-weight:400;font-size:13px}
+.am{animation:in .3s ease-out}.am.ai{font:400 17.5px/1.72 var(--rd)}.am.ai::before{content:none}.am.ai b{font-weight:600}.am.me{font-size:15.5px}.am button{font-family:var(--ui)}
+.th,.td{display:flex;align-items:center;gap:10px;font:500 14px var(--ui);color:var(--mu)}.td{margin-bottom:8px}.th time{font-variant-numeric:tabular-nums}
+.orb{width:16px;height:16px;background:var(--pr);animation:orb 1.6s ease-in-out infinite}
+.sh{background:linear-gradient(90deg,var(--mu) 35%,var(--tx) 50%,var(--mu) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 1.8s linear infinite}
+#aiF{border-radius:22px;box-shadow:0 4px 24px #0000000f;transition:border-color .2s}#aiF:focus-within{border-color:var(--pr)}#aiP #aiGo{border-radius:14px}#aiP #aiC button{border:1px solid var(--s2)}#aiP button:focus-visible{outline:2px solid var(--pr)}
+@keyframes orb{0%,100%{border-radius:50%;transform:rotate(0) scale(.7)}50%{border-radius:3px;transform:rotate(135deg) scale(1)}}@keyframes sh{from{background-position:100% 0}to{background-position:-150% 0}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#aiP *{animation:none!important;transition:none!important}.sh{color:var(--mu)}}`;
+const card=(a,t,d)=>`<button data-a="${a}">${ico({q:'book',weak:'chart',drill:'redo',plan:'map'}[a])}${t}<small>${d}</small></button>`;
+document.body.insertAdjacentHTML('beforeend',`<button id="aiB">✦ AI Teacher</button><div id="aiP" role="dialog" aria-label="AI Teacher"><div class="aw" id="aiH"><b>AI Teacher</b>${PROXY?'':'<button data-a="key">Setup</button>'}<button data-a="new">Nayi chat</button><button data-a="x" aria-label="Band karo">✕</button></div><div id="aiS"><div class="aw"><div id="aiW"><h2>${['Raat ki padhai? Chalo shuru karein','Good morning, aaj kya padhein?','Good afternoon, aaj kya padhein?','Good evening, aaj kya padhein?'][[0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,0,0][new Date().getHours()]]}</h2><p>CA Foundation Economics ka koi bhi doubt poochho.</p><div id="aiG">${card('q','Question samjhao','Jo practice me khula hai')}${card('weak','Meri weakness','Baar baar ki galtiyan')}${card('drill','Galat questions','Unki dobara practice')}${card('plan','Aaj ka plan','2 ghante ki padhai')}</div></div><div id="aiL" aria-live="polite"></div></div></div><div class="aw"><div id="aiC"><button data-a="q">Samjhao</button><button data-a="weak">Weakness</button><button data-a="drill">Galat questions</button><button data-a="plan">Plan</button></div><div id="aiF"><textarea id="aiI" rows="1" placeholder="Apna doubt likho" aria-label="Apna doubt likho"></textarea><button id="aiGo" data-a="send" aria-label="Bhejo">↑</button></div><div id="aiN">AI galti kar sakta hai. Zaroori baat ICAI material se match karo.</div></div></div>`);
 const P=document.getElementById('aiP'),L=document.getElementById('aiL'),I=document.getElementById('aiI'),S=document.getElementById('aiS'),GO=document.getElementById('aiGo'),W=document.getElementById('aiW');
 let log=ld('aichat',[]),ctl=null;
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4} (.*)$/gm,'<b>$1</b>').replace(/^(\s*)[*-] /gm,'$1• ');
@@ -41,7 +55,7 @@ function current(){
  const q=T.qs[T.i],a=T.a[T.i];
  return {a,text:`Question: ${q.q}\nOptions: ${q.o.map((o,i)=>'ABCD'[i]+') '+o).join('; ')}\nApp ki answer key: ${'ABCD'[q.a]}\nApp ka reason: ${q.e||'nahi diya'}\nStudent ka answer: ${a===undefined?'abhi nahi diya':'ABCD'[a]}`};
 }
-const sys=()=>`Tum CA Foundation Paper 4 Business Economics (Jan 2027) ke teacher ho. Simple Hinglish me, chhote steps aur example se samjhao. Sirf ICAI Foundation Economics syllabus: ${CHS.map(c=>CN(c)).join('; ')}. Bahar ka sawal ho to politely mana karo. Koi fact, page number ya ICAI quote banao mat; sure na ho to bolo "ICAI study material se check karo". App ki answer key galat lage to saaf batao. Agar student ne abhi answer nahi diya to sirf hint do, answer mat batao.`;
+const sys=()=>`Tum CA Foundation Paper 4 Business Economics (Jan 2027) ke teacher ho. Simple Hinglish me, tables aur LaTeX ke bina, chhote heading aur points me, chhote steps aur example se samjhao. Sirf ICAI Foundation Economics syllabus: ${CHS.map(c=>CN(c)).join('; ')}. Bahar ka sawal ho to politely mana karo. Koi fact, page number ya ICAI quote banao mat; sure na ho to bolo "ICAI study material se check karo". App ki answer key galat lage to saaf batao. Agar student ne abhi answer nahi diya to sirf hint do, answer mat batao.`;
 async function call(){
  let err='';
  for(const m of MODELS){
@@ -57,14 +71,19 @@ async function call(){
  }
  throw new Error(err);
 }
+function reveal(d,x,n){
+ d.innerHTML=`<div class="td">${n} second socha</div><div></div>`;const out=d.lastChild,w=x.split(/(\s+)/),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let i=0;
+ return new Promise(done=>{const step=()=>{i=still||ctl?.signal.aborted?w.length:i+Math.max(2,Math.ceil(w.length/90));const end=S.scrollHeight-S.scrollTop-S.clientHeight<90;out.innerHTML=md(w.slice(0,i).join(''));if(end)S.scrollTop=S.scrollHeight;i<w.length?setTimeout(step,28):done()};step()});
+}
 async function ask(shown,prompt){
  if(busy)return;
  if(!PROXY&&!key())return void say('AI abhi setup nahi hua. App ke owner ko ek baar "Setup" karna hai.');
  busy=true;GO.textContent='■';GO.setAttribute('aria-label','Roko');say(shown,true);
- const d=say('');d.innerHTML='<span class="dots">Soch raha hoon...</span>';
+ const d=say('');const t0=Date.now(),sec=()=>Math.round((Date.now()-t0)/1000);d.innerHTML='<div class="th" role="status"><i class="orb"></i><span class="sh">Soch raha hai</span><time>0s</time></div>';
+ const tm=d.querySelector('time'),tk=setInterval(()=>{tm.textContent=sec()+'s'},1000);
  const turn={role:'user',parts:[{text:prompt}]};hist.push(turn);
- try{const x=await call();d.innerHTML=md(x);copyBtn(d,x);hist.push({role:'model',parts:[{text:x}]});hist=hist.slice(-8);log.push({me:1,t:shown,p:prompt},{t:x});log=log.slice(-20);sv('aichat',log)}
- catch(e){d.textContent=e.message;hist=hist.filter(h=>h!==turn)}
+ try{const x=await call();clearInterval(tk);await reveal(d,x,Math.max(1,sec()));copyBtn(d,x);hist.push({role:'model',parts:[{text:x}]});hist=hist.slice(-8);log.push({me:1,t:shown,p:prompt},{t:x});log=log.slice(-20);sv('aichat',log)}
+ catch(e){clearInterval(tk);d.textContent=e.message;hist=hist.filter(h=>h!==turn)}
  busy=false;GO.textContent='↑';GO.setAttribute('aria-label','Bhejo');
 }
 const open=()=>{if(inExam())return alert('Test chal raha hai. Submit ke baad AI khulega.');P.style.display='flex'};
