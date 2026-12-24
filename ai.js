@@ -42,7 +42,7 @@ css.textContent+=`#aiP#aiP{--bg:#0e0c2b;--side:#0b0922;--box:rgba(255,255,255,.0
 document.head.appendChild(css);
 const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=League+Spartan:wght@400;700;800&display=swap';document.head.appendChild(font);
 const card=(a,t,d)=>`<button data-a="${a}">${t}<small>${d}</small></button>`;
-document.body.insertAdjacentHTML('beforeend',`<button id="aiB">✦ AI Teacher</button><div id="aiP" role="dialog" aria-label="AI Teacher"><div class="z-shade" data-a="side"></div><nav class="z-side"><button data-a="new">＋ Nayi chat</button><div class="z-list" id="aiH"></div>${PROXY?'':'<button data-a="key">Setup (API key)</button>'}</nav><div class="z-main"><div class="z-top"><button class="z-menu" data-a="side" aria-label="Chat history">☰</button><span id="aiN"></span><button data-a="x" aria-label="Band karo">✕</button></div><div class="z-sc" id="aiS"><div class="z-w"><div id="aiW"><div class="z-hi"><div class="z-eye">PADHO. SAMJHO. JEETO.</div><h1>ECONOMICS</h1><div class="z-sub"><i aria-hidden="true"></i><span>DOUBT PUCHHO<br>KHUL KE.</span></div></div><div class="z-arc" aria-hidden="true"></div><div class="z-g">${card('q','Question samjhao','Practice me khula question')}${card('weak','Meri weakness','Baar baar ki galtiyan')}${card('drill','Galat questions','Dobara practice')}${card('plan','Aaj ka plan','2 ghante ki padhai')}</div></div><div id="aiL" aria-live="polite"></div></div></div><div class="z-w"><div class="z-box"><textarea id="aiI" rows="1" placeholder="Economics ka doubt likho" aria-label="Doubt likho"></textarea><div class="z-bar"><button data-a="q">Samjhao</button><button data-a="weak">Weakness</button><button data-a="plan">Plan</button><button data-a="drill">Drill</button><button id="aiGo" data-a="send" aria-label="Bhejo">↑</button></div></div><div class="z-note">AI galti kar sakta hai. Zaroori baat ICAI material se match karo.</div></div></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<button id="aiB">✦ SATYON AI</button><div id="aiP" role="dialog" aria-label="SATYON AI"><div class="z-shade" data-a="side"></div><nav class="z-side"><button data-a="new">＋ Nayi chat</button><div class="z-list" id="aiH"></div>${PROXY?'':'<button data-a="key">Setup (API key)</button>'}</nav><div class="z-main"><div class="z-top"><button class="z-menu" data-a="side" aria-label="Chat history">☰</button><span id="aiN"></span><button data-a="x" aria-label="Band karo">✕</button></div><div class="z-sc" id="aiS"><div class="z-w"><div id="aiW"><div class="z-hi"><div class="z-eye">PADHO. SAMJHO. JEETO.</div><h1>ECONOMICS</h1><div class="z-sub"><i aria-hidden="true"></i><span>DOUBT PUCHHO<br>KHUL KE.</span></div></div><div class="z-arc" aria-hidden="true"></div><div class="z-g">${card('q','Question samjhao','Practice me khula question')}${card('weak','Meri weakness','Baar baar ki galtiyan')}${card('drill','Galat questions','Dobara practice')}${card('plan','Aaj ka plan','2 ghante ki padhai')}</div></div><div id="aiL" aria-live="polite"></div></div></div><div class="z-w"><div class="z-box"><textarea id="aiI" rows="1" placeholder="Economics ka doubt likho" aria-label="Doubt likho"></textarea><div class="z-bar"><button data-a="q">Samjhao</button><button data-a="weak">Weakness</button><button data-a="plan">Plan</button><button data-a="drill">Drill</button><button id="aiGo" data-a="send" aria-label="Bhejo">↑</button></div></div><div class="z-note">AI galti kar sakta hai. Zaroori baat ICAI material se match karo.</div></div></div></div>`);
 const el=i=>document.getElementById(i),P=el('aiP'),L=el('aiL'),I=el('aiI'),S=el('aiS'),GO=el('aiGo');
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/^#{1,4} (.*)$/gm,'<b>$1</b>').replace(/^(\s*)[*-] /gm,'$1• ');
 const node=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h||'';L.appendChild(d);return d};
@@ -52,7 +52,7 @@ const down=()=>{S.scrollTop=S.scrollHeight};
 const actions=(d,t)=>{const a=document.createElement('div');a.className='z-act';d.appendChild(a);btn(a,'Copy',b=>navigator.clipboard?.writeText(t).then(()=>b.textContent='Copied'))};
 function note(t){P.classList.add('chat');el('aiW').style.display='none';node('z-a',`<div class="z-t">${esc(t)}</div>`);down()}
 function render(){
- L.textContent='';el('aiW').style.display=cur?'none':'';P.classList.toggle('chat',!!cur);el('aiN').textContent=cur?cur.n:'AI Teacher';
+ L.textContent='';el('aiW').style.display=cur?'none':'';P.classList.toggle('chat',!!cur);el('aiN').textContent=cur?cur.n:'SATYON AI';
  cur?.m.forEach(m=>{if(m.me)node('z-u').textContent=m.t;else actions(node('z-a',`<div class="z-t">${md(m.t)}</div>`),m.t)});
  if(cur&&cur.m.at(-1)?.me&&!busy){const c=cur,d=node('z-a z-act','<div class="z-t">Is sawal ka jawab abhi nahi aaya.</div>');btn(d,'Dobara try karo',()=>run(c))}
  const H=el('aiH');H.textContent='';
@@ -74,7 +74,7 @@ function current(){
  const q=T.qs[T.i],a=T.a[T.i];
  return {a,text:`Question: ${q.q}\nOptions: ${q.o.map((o,i)=>'ABCD'[i]+') '+o).join('; ')}\nApp ki answer key: ${'ABCD'[q.a]}\nApp ka reason: ${q.e||'nahi diya'}\nStudent ka answer: ${a===undefined?'abhi nahi diya':'ABCD'[a]}`};
 }
-const sys=()=>`Tum CA Foundation Paper 4 Business Economics (Jan 2027) ke teacher ho. Simple Hinglish me, tables aur LaTeX ke bina, chhote heading aur points me, chhote steps aur example se samjhao. Sirf ICAI Foundation Economics syllabus: ${CHS.map(c=>CN(c)).join('; ')}. Bahar ka sawal ho to politely mana karo. Koi fact, page number ya ICAI quote banao mat; sure na ho to bolo "ICAI study material se check karo". App ki answer key galat lage to saaf batao. Agar student ne abhi answer nahi diya to sirf hint do, answer mat batao.`;
+const sys=()=>`Tumhara naam SATYON AI hai aur tum isi app ke andar ho. Har naye sawal ke saath app ka live data milta hai, isliye kabhi mat kaho ki app ya portal nahi dekh sakte. Jis cheez ka data nahi hai use saaf batao, banao mat. Tum CA Foundation Paper 4 Business Economics (Jan 2027) ke teacher ho. Simple Hinglish me, tables aur LaTeX ke bina, chhote heading aur points me, chhote steps aur example se samjhao. Sirf ICAI Foundation Economics syllabus: ${CHS.map(c=>CN(c)).join('; ')}. Bahar ka sawal ho to politely mana karo. Koi fact, page number ya ICAI quote banao mat; sure na ho to bolo "ICAI study material se check karo". App ki answer key galat lage to saaf batao. Agar student ne abhi answer nahi diya to sirf hint do, answer mat batao.`;
 async function call(ctx){
  let err='',retry=true;const start=Date.now(),stopped=()=>new Error('Jawab rok diya.');
  for(let round=0;round<3&&retry&&Date.now()-start<90000;round++){
@@ -82,7 +82,7 @@ async function call(ctx){
   retry=false;
   for(const m of MODELS){
    ctl=new AbortController();let late=false;const c=ctl,t=setTimeout(()=>{late=true;c.abort()},45000);
-   const payload={systemInstruction:{parts:[{text:sys()}]},contents:ctx,generationConfig:{maxOutputTokens:4000}};
+   const payload={systemInstruction:{parts:[{text:sys()}]},contents:ctx.map((m,i)=>i<ctx.length-1?m:{role:m.role,parts:[{text:appData()+'\n\nSTUDENT KA SAWAL:\n'+m.parts[0].text}]}),generationConfig:{maxOutputTokens:4000}};
    try{
     const r=await fetch(PROXY||`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:c.signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':key()},body:JSON.stringify(PROXY?{model:m,payload}:payload)});
     const j=await r.json(),msg=j.error?.message||'';
@@ -141,9 +141,62 @@ P.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a)act[a]()};
 P.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')close()};
 I.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)act.send()}};
 I.oninput=()=>{I.style.height='';I.style.height=I.scrollHeight+'px'};
-el('sb')?.insertAdjacentHTML('beforeend','<a id="aiNav">✦ AI Teacher</a>');el('aiNav')?.addEventListener('click',open);
+el('sb')?.insertAdjacentHTML('beforeend','<a id="aiNav">✦ SATYON AI</a>');el('aiNav')?.addEventListener('click',open);
 addEventListener('hashchange',close);
 const oldP=runP;
-runP=q=>{oldP(q);const b=document.createElement('button');b.className='opt';b.textContent=T.a[T.i]===undefined?'AI se hint lo':'AI se samjho';b.onclick=()=>{open();explain()};document.querySelector('#m .card')?.appendChild(b)};
-if(location.hash==='#run'&&T&&T.mode==='p')run();
+function appData(){
+ const v=Object.values(ST),sum=k=>v.reduce((n,x)=>n+x[k],0);
+ const ch=CHS.map(c=>{const a=acc(c);return `${CN(c)}: ${a.a}/${a.n} kiye, accuracy ${a.ac===null?'-':a.ac+'%'}`});
+ const h=ld('h',[]).slice(-10).map(x=>`${x.d} | ${x.t} | score ${x.sc}/${x.n} | accuracy ${x.ac}%`);
+ return `APP KA LIVE DATA\nKul: ${v.length} questions, ${sum(0)} attempts, ${sum(1)} sahi.\nChapter-wise:\n${ch.join('\n')}\nPichle tests:\n${h.join('\n')||'abhi koi test nahi'}\n${report()}`;
+}
+const th=ld('satyq',{}),live={};let pend=null;
+function box(host,id,ctx,chips,at){
+ const d=document.createElement('div');d.className='s-box';
+ d.innerHTML='<div class="s-h">✦ SATYON AI</div><div aria-live="polite"></div><div class="s-ch"></div><div class="s-in"><input placeholder="Yahin doubt poochho" aria-label="SATYON AI se doubt poochho"><button aria-label="Bhejo">↑</button></div>';
+ at?host.prepend(d):host.appendChild(d);
+ const [,out,cb,row]=d.children,inp=row.firstChild;
+ if(id==='home')cb.insertAdjacentHTML('beforebegin','<p class="mu sm">Namaste! Main tumhara AI teacher hoon. Tumhare tests aur practice dekh kar weakness samjhata hoon aur yahin doubt solve karta hoon.</p>');
+ const paint=()=>{out.textContent='';(th[id]||[]).forEach(m=>{const u=document.createElement('div');u.className='s-u';u.textContent=m.q;const a=document.createElement('div');a.className='s-a';a.innerHTML=md(m.a);out.append(u,a)});
+  if(pend===id){const w=document.createElement('div');w.className='s-w';w.textContent='✦ SATYON AI soch raha hai…';out.appendChild(w)}};
+ live[id]=paint;
+ const send=async(shown,prompt)=>{
+  if(busy||inExam())return;
+  if(!PROXY&&!key()){open();return act.key()}
+  busy=true;pend=id;paint();let sec=0;const tk=setInterval(()=>{const w=document.querySelector('.s-w');if(w)w.textContent=`✦ SATYON AI soch raha hai… ${++sec}s`},1000);
+  const past=(th[id]||[]).slice(-3).flatMap(m=>[{role:'user',parts:[{text:m.q}]},{role:'model',parts:[{text:m.a}]}]);
+  let fail='';
+  try{const x=await call([...past,{role:'user',parts:[{text:ctx()+'\n\n'+prompt}]}]);th[id]=[...(th[id]||[]),{q:shown,a:x}].slice(-6);Object.keys(th).slice(0,-40).forEach(k=>delete th[k]);sv('satyq',th)}catch(e){fail=e.message}
+  clearInterval(tk);busy=false;pend=null;live[id]();
+  if(fail){const o=d.isConnected?out:null;if(o){const e=document.createElement('div');e.className='s-w';e.textContent=fail+' ';const r=document.createElement('button');r.textContent='Dobara try karo';r.onclick=()=>send(shown,prompt);e.appendChild(r);o.appendChild(e)}}
+ };
+ chips.forEach(([t,p])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>send(t,p);cb.appendChild(b)});
+ const go=()=>{const v=inp.value.trim();if(!v||busy)return;inp.value='';send(v,v)};
+ row.lastChild.onclick=go;inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing)go()};
+ paint();
+}
+const qctx=(q,a)=>()=>`Question: ${q.q}\nOptions: ${q.o.map((o,i)=>'ABCD'[i]+') '+o).join('; ')}\nSahi answer (app key): ${'ABCD'[q.a]}\nReason: ${q.e||'-'}\nStudent ka answer: ${a===undefined?'abhi nahi diya, sirf hint do':'ABCD'[a]}`;
+const main=()=>document.getElementById('m');
+const weakChips=[['Meri weakness samjhao','Meri weakness chapter aur topic wise samjhao, har weak concept example se, phir 3 check-questions.'],['Aaj kya padhun?','Mere data se aaj ka 2 ghante ka plan do.']];
+const baseRunP=oldP;
+runP=q=>{baseRunP(q);const a=T.a[T.i];box(main().querySelector('.card'),'q:'+q.k,qctx(q,a),a===undefined?[['Hint do','Sirf hint do.']]:[['Samjhao','Sahi option kyun sahi aur baaki kyun galat, aasan example se.'],['Trick do','Yaad rakhne ki trick do.']])};
+const oRes=showResult;
+showResult=()=>{oRes();const tab=window.rt||'ov';
+ if(tab==='rv')main().querySelectorAll('.card .qt').forEach(p=>{const c=p.closest('.card'),i=parseInt(c.textContent.slice(1))-1,q=T.qs[i];if(!q)return;const b=document.createElement('button');b.className='g';b.textContent='✦ SATYON AI se doubt';b.onclick=()=>{b.remove();box(c,'q:'+q.k,qctx(q,T.S[i].a),[['Samjhao','Ye question aasan bhasha me samjhao.']])};c.appendChild(b)});
+ else box(main(),'test:'+ld('h',[]).length+T.t,()=>{const R=T.res,w=T.qs.map((q,i)=>({q,a:T.S[i].a})).filter(x=>x.a!==x.q.a).slice(0,10);return `Abhi ka test: ${T.t}, score ${R.sc}/${T.qs.length}, sahi ${R.c}, galat ${R.w}, chhode ${R.u}.\nGalat/chhode:\n${w.map(x=>`${CN(x.q.c)}: ${x.q.q} | sahi: ${x.q.o[x.q.a]}`).join('\n')}`},[['Is test ki report samjhao','Is test ka analysis karo: kahan marks gaye, kyun, aur aage kya karun.']])};
+const wrap=(f,id,chips,top)=>(...x)=>{f(...x);box(main(),id+(x[0]??''),()=>x[0]!==undefined?`Student Chapter "${CN(x[0])}" ke page par hai.`:'',chips,top)};
+home=wrap(home,'home',weakChips,true);analysis=wrap(analysis,'analysis',weakChips,true);revision=wrap(revision,'revision',weakChips);
+chapter=wrap(chapter,'ch',[['Is chapter me meri performance','Is chapter me meri performance aur kya sudharna hai batao.'],['Chapter samjhao','Is chapter ke main concepts short me samjhao.']]);
+const look=document.createElement('style');
+const night='--bg:#0c0a24;--sf:#17143a;--s2:#231f4d;--tx:#f4f2ff;--mu:#a9a4cc;--pr:#f4f2ff;--ac:#8b5cf6;--bd:#2d2860;--gl:rgba(20,17,52,.78);--sh:none';
+look.textContent=`html:root{--f:'Jost',system-ui,sans-serif;--bg:#f5f3fc;--sf:#fff;--s2:#eeeafb;--tx:#1a1635;--mu:#6d688c;--pr:#1a1635;--ac:#6d45d8;--bd:#e3def5;--gl:rgba(255,255,255,.78);--sh:0 8px 28px rgba(76,48,160,.09)}
+@media(prefers-color-scheme:dark){html:root:not([data-theme=light]){${night}}}html:root[data-theme=dark]{${night}}
+body{background:radial-gradient(60% 35% at 0 0,rgba(232,118,62,.16),transparent 70%),radial-gradient(65% 40% at 100% 0,rgba(134,62,238,.24),transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:'League Spartan',var(--f)}.card{border:1px solid var(--bd);border-radius:20px}
+.s-box{margin:16px 0;padding:14px;border:1px solid var(--bd);border-radius:20px;background:linear-gradient(150deg,rgba(139,92,246,.16),transparent 65%),var(--sf);text-align:left}
+.s-h{font:700 19px 'League Spartan',var(--f);color:var(--ac);margin-bottom:6px}.s-u{margin:10px 0 6px auto;width:fit-content;max-width:88%;background:var(--s2);padding:8px 13px;border-radius:14px}
+.s-a{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.s-w{color:var(--mu);margin:8px 0}.s-ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.s-box .s-ch button{background:var(--s2);color:var(--tx);font-size:14px;padding:8px 12px}.s-in{display:flex;gap:8px}.s-box .s-in input{flex:1;min-width:0;font-size:16px}`;
+document.head.appendChild(look);
+if(location.hash!=='#run')route();else if(T&&T.mode==='p')run();
 })();
