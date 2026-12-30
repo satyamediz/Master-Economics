@@ -24,16 +24,24 @@ const start=()=>{log('App khola');page();send()};
 const f=window.fetch;window.fetch=(a,o)=>{if(o&&o.method==='POST'&&window.AI_URL&&a===window.AI_URL.trim())log('SATYON AI se sawal poochha');return f(a,o)};
 addEventListener('hashchange',page);setInterval(()=>{if(ev.length||(t&&t.ok&&sums().attempts!==t.a))send()},60000);
 addEventListener('visibilitychange',()=>{if(document.hidden)send()});
-const foot=document.querySelector('.ft'),sw=document.createElement('button');sw.className='g';sw.style.cssText='display:block;margin:10px auto;font-size:12px';
-const label=()=>sw.textContent='Activity sharing: '+(t&&t.ok?'ON':'OFF');
+const css=document.createElement('style');
+css.textContent=`.trk{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:#02040acc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.trk-s{width:100%;max-width:420px;max-height:100%;overflow:auto;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:32px 32px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center}
+.trk-s img{width:64px;height:64px;border-radius:18px}.trk-s h2{margin:10px 0 14px;font-size:22px}
+.trk-r{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;margin-bottom:8px;background:var(--s2);border-radius:16px;font-size:14px;line-height:1.4}.trk-r b{font-size:20px}
+.trk-s input{width:100%;box-sizing:border-box;margin:8px 0 12px;padding:14px 16px;font-size:16px;background:var(--s2);color:var(--tx)}
+.trk-s button{width:100%;padding:15px;font-size:16px}.trk-s button:disabled{opacity:.45}.trk-s small{display:block;margin-top:10px;color:var(--mu);font-size:12px;line-height:1.5}
+@media(min-width:700px){.trk{align-items:center}.trk-s{border-radius:32px}}`;
+document.head.appendChild(css);
 function ask(){
- const d=document.createElement('div');d.setAttribute('role','dialog');d.style.cssText='position:fixed;inset:0;z-index:100;background:#000a;display:grid;place-items:center;padding:20px';
- d.innerHTML='<div class="card" style="max-width:360px;margin:0"><h2>Ek baat</h2><p class="mu sm">Is app ke owner (Satyam) ko aapka naam, device ka type aur padhai ki activity (pages, sawal, test score, AI use) dikhegi. AI se kya poochha, wo nahi dikhega. Ise neeche se kabhi bhi band kar sakte ho.</p><input maxlength="30" placeholder="Aapka naam" style="width:100%;padding:12px;margin:8px 0"><div class="row"><button>Theek hai</button><button class="g">Nahi</button></div></div>';
- document.body.appendChild(d);const i=d.querySelector('input'),[y,n]=d.querySelectorAll('button');i.value=t?.name||'';
- const done=ok=>{const s=sums();t={id:t?.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,10)),ok,name:i.value.trim(),a:s.attempts,c:s.correct,h:ld('h',[]).map(x=>JSON.stringify(x))};save();label();d.remove();if(ok)start()};
- y.onclick=()=>{if(!i.value.trim())return i.focus();done(true)};n.onclick=()=>done(false);
+ const d=document.createElement('div');d.className='trk';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ const row=(i,x)=>`<div class="trk-r"><b>${i}</b><span>${x}</span></div>`;
+ d.innerHTML='<div class="trk-s"><img src="icon-192.png" alt=""><h2>Master Economics ko permission chahiye</h2>'+row('👤','Aapka naam')+row('📱','Phone ya device ka type')+row('📝','Padhai ki activity: pages, sawal, test score, AI use')+'<input maxlength="30" placeholder="Apna naam likho" aria-label="Apna naam" autocomplete="name"><button disabled>Allow karein</button><small>Ye jaankari app ke owner Satyam ko dikhegi. AI se aapki baat, location aur contacts unhe nahi dikhte. App use karne ke liye Allow zaroori hai. Data hatwana ho to Satyam se kaho.</small></div>';
+ const rest=[...document.body.children];rest.forEach(e=>e.inert=true);document.body.appendChild(d);
+ const i=d.querySelector('input'),y=d.querySelector('button'),good=()=>i.value.trim().length>1;
+ i.value=t?.name||'';y.disabled=!good();i.oninput=()=>{y.disabled=!good()};
+ const done=()=>{if(!good())return;const s=sums();t={id:t?.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,10)),ok:true,name:i.value.trim(),a:s.attempts,c:s.correct,h:ld('h',[]).map(x=>JSON.stringify(x))};save();rest.forEach(e=>e.inert=false);d.remove();start()};
+ y.onclick=done;i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')done()};
 }
-sw.onclick=()=>{if(t&&t.ok){t.ok=false;save();label();ev=[]}else ask()};
-label();foot?.appendChild(sw);
-t?t.ok&&start():ask();
+t&&t.ok&&t.name?start():ask();
 })();
