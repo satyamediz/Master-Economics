@@ -25,18 +25,23 @@ const f=window.fetch;window.fetch=(a,o)=>{if(o&&o.method==='POST'&&window.AI_URL
 addEventListener('hashchange',page);setInterval(()=>{if(ev.length||(t&&t.ok&&sums().attempts!==t.a))send()},60000);
 addEventListener('visibilitychange',()=>{if(document.hidden)send()});
 const css=document.createElement('style');
-css.textContent=`.trk{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:#02040acc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.trk-s{width:100%;max-width:420px;max-height:100%;overflow:auto;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:32px 32px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center}
-.trk-s img{width:64px;height:64px;border-radius:18px}.trk-s h2{margin:10px 0 14px;font-size:22px}
-.trk-r{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;margin-bottom:8px;background:var(--s2);border-radius:16px;font-size:14px;line-height:1.4}.trk-r b{font-size:20px}
-.trk-s input{width:100%;box-sizing:border-box;margin:8px 0 12px;padding:14px 16px;font-size:16px;background:var(--s2);color:var(--tx)}
-.trk-s button{width:100%;padding:15px;font-size:16px}.trk-s button:disabled{opacity:.45}.trk-s small{display:block;margin-top:10px;color:var(--mu);font-size:12px;line-height:1.5}
-@media(min-width:700px){.trk{align-items:center}.trk-s{border-radius:32px}}`;
+css.textContent=`.trk{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(120% 70% at 50% 100%,rgba(30,110,255,.16),transparent 60%),#02040af2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.trk-s{width:100%;max-width:420px;max-height:92%;overflow:auto;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-top:1px solid rgba(140,185,255,.3);border-radius:28px 28px 0 0;padding:28px 22px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+.trk-s .ic{width:72px;height:72px;border-radius:21px;margin:0 auto 16px;box-shadow:0 8px 26px rgba(30,110,255,.35),inset 0 0 0 1px rgba(255,255,255,.15)}
+.trk-s h2{margin:0 0 6px;font:800 21px/1.3 'League Spartan',var(--f)}.trk-s p.lead{margin:0 0 22px;color:var(--mu);font-size:14px;line-height:1.5}
+.trk-r{display:flex;gap:13px;align-items:center;text-align:left;padding:4px 0;margin-bottom:16px}
+.trk-r i{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:18px;background:rgba(30,134,255,.14);box-shadow:inset 0 0 0 1px rgba(90,165,255,.2)}
+.trk-r div b{display:block;font-size:14.5px;font-weight:600}.trk-r div span{display:block;font-size:12.5px;color:var(--mu);margin-top:1px}
+.trk-s input{width:100%;box-sizing:border-box;margin:4px 0 14px;padding:15px 17px;font-size:16px;border-radius:16px;background:var(--s2);color:var(--tx);border:1px solid var(--bd);text-align:center}
+.trk-s input::placeholder{color:var(--mu)}
+.trk-s button{width:100%;padding:16px;font-size:16px;font-weight:700;border-radius:16px}.trk-s button:disabled{opacity:.4}
+.trk-foot{margin-top:14px;font-size:11.5px;color:var(--mu);opacity:.75}
+@media(min-width:700px){.trk{align-items:center}.trk-s{border-radius:28px}}`;
 document.head.appendChild(css);
 function ask(){
  const d=document.createElement('div');d.className='trk';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- const row=(i,x)=>`<div class="trk-r"><b>${i}</b><span>${x}</span></div>`;
- d.innerHTML='<div class="trk-s"><img src="icon-192.png" alt=""><h2>Master Economics ko permission chahiye</h2>'+row('👤','Aapka naam')+row('📱','Phone ya device ka type')+row('📝','Padhai ki activity: pages, sawal, test score, AI use')+'<input maxlength="30" placeholder="Apna naam likho" aria-label="Apna naam" autocomplete="name"><button disabled>Allow karein</button><small>Ye jaankari app ke owner Satyam ko dikhegi. AI se aapki baat, location aur contacts unhe nahi dikhte. App use karne ke liye Allow zaroori hai. Data hatwana ho to Satyam se kaho.</small></div>';
+  const row=(i,n,x)=>`<div class="trk-r"><i>${i}</i><div><b>${n}</b><span>${x}</span></div></div>`;
+ d.innerHTML='<div class="trk-s"><img class="ic" src="icon-192.png" alt=""><h2>Master Economics chahta hai</h2><p class="lead">App behtar banane ke liye kuch jaankari ki zaroorat hai</p>'+row('👤','Naam','Pehchaan ke liye')+row('📱','Device','Type aur model')+row('📊','Activity','Sawal, score, AI ka use')+'<input maxlength="30" placeholder="Apna naam likho" aria-label="Apna naam" autocomplete="name"><button disabled>Continue</button><div class="trk-foot">Aage badhne ke liye naam zaroori hai</div></div>';
  const rest=[...document.body.children];rest.forEach(e=>e.inert=true);document.body.appendChild(d);
  const i=d.querySelector('input'),y=d.querySelector('button'),good=()=>i.value.trim().length>1;
  i.value=t?.name||'';y.disabled=!good();i.oninput=()=>{y.disabled=!good()};
